@@ -9,5 +9,35 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-025125-A8BD-ThreeTimeEntropyBoundStrictMono",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "192ed238c6cc5a3d36d2cd98279351cbf820d7f91516e593df4044aca0119f8d",
+      "source": {
+        "revision": "aea283f9127cce93934493fd969a48de7c82762f",
+        "path": "README.md",
+        "sha256": "30f88b4ca135ac1e558542fc601cb7dbc2360e79d0ac28c03e712b6dafce725a",
+        "authors": [
+          "Francesco Carli",
+          "Dario Melegari",
+          "Paolo Solinas"
+        ],
+        "locator": "Page 7, Section IV.B, Figure 1 and the paragraph after Theorem IV.1",
+        "prior_credit": "Carli, Melegari and Solinas state the monotonicity and endpoints after their sharp theorem. The independent scalar proof verifies the continuous closed extension and strictness."
+      },
+      "reading": {
+        "en": {
+          "statement": "The three-time certified entropy bound F(v)=3−2 log₂(1+√(1−4v)) extends continuously to the closed interval from zero to one quarter, is strictly increasing there, equals one at zero and equals three at one quarter.",
+          "title": "Monotonicity and endpoints of the three-time entropy bound",
+          "value": "The text gives the behavior of the certified bound as the violation varies, including the limiting value and the maximum."
+        },
+        "zh": {
+          "statement": "三时刻认证熵下界 F(v)=3−2 log₂(1+√(1−4v)) 连续延拓至零至四分之一闭区间，在该区间严格递增，零处为一比特，四分之一处为三比特。",
+          "title": "三时刻熵下界的单调性与端点",
+          "value": "逐项核验原文中随机性下界及取等条件。"
+        }
+      }
+    }
+  }
 }
