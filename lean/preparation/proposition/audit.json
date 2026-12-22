@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the logarithm input is two and the value is one. At one quarter it is one and the value is three.",
+      "clause": "threeTimeEntropyBoundStrictMono",
+      "conclusion": "Increasing violation strictly decreases the square root. The positive logarithm denominator and negative multiplier give strict increase. Composition gives continuity.",
+      "definitions": "The logarithm input is one plus the square root of one minus four times the violation.",
+      "dependencies": "The square root is continuous even at zero. No differentiability there is needed.",
+      "hypotheses": "The radicand is nonnegative and the logarithm input is at least one on the entire domain.",
+      "nonvacuity": "The endpoint values differ and every intermediate argument has positive logarithm input.",
+      "quantifiers": "The domain of strict increase and continuity is the full closed real interval from zero to one quarter.",
+      "scope_and_credit": "Figure 1 and the paragraph following Theorem IV.1 supply the behavior. The scalar extension in both languages makes the limiting value precise without extending physical certification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e59615a2f660da6836787581e496f7217bf93b1f4874e26ab7b5990bada9065",
+  "repository": "lean4human/L4H-20261222-025125-A8BD-ThreeTimeEntropyBoundStrictMono",
+  "reviewer_operation": "site-review-X3lOO5ouKRMuDZlby5J6R7K0NS7T5yeDG-WTOnHVasw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The domain of strict increase and continuity is the full closed real interval from zero to one quarter. The logarithm input is one plus the square root of one minus four times the violation. The radicand is nonnegative and the logarithm input is at least one on the entire domain. Increasing violation strictly decreases the square root. The positive logarithm denominator and negative multiplier give strict increase. Composition gives continuity.",
+  "source_digest": "30f88b4ca135ac1e558542fc601cb7dbc2360e79d0ac28c03e712b6dafce725a",
+  "target_id": "proposition"
+}

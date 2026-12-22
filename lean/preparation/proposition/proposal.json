@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "It increases monotonically from 1 bit for v → 0 to 3 bits at the maximal violation v = 1/4.",
+      "id": "threeTimeEntropyBoundStrictMono",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  StrictMonoOn nsitEntropyBound (Set.Icc (0:ℝ) (1/4)) ∧\n  ContinuousOn nsitEntropyBound (Set.Icc (0:ℝ) (1/4)) ∧\n  nsitEntropyBound 0 = 1 ∧ nsitEntropyBound (1/4) = 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-aea283f9127cce93934493fd969a48de7c82762f",
+  "reading": {
+    "en": {
+      "contribution": "Independent Lean proof using square-root and logarithm monotonicity and continuity.",
+      "credit": "Carli, Melegari and Solinas state the monotonicity and endpoints after their sharp theorem. The independent scalar proof verifies the continuous closed extension and strictness.",
+      "motivation": "The text gives the behavior of the certified bound as the violation varies, including the limiting value and the maximum.",
+      "statement": "The three-time certified entropy bound F(v)=3−2 log₂(1+√(1−4v)) extends continuously to the closed interval from zero to one quarter, is strictly increasing there, equals one at zero and equals three at one quarter.",
+      "title": "Monotonicity and endpoints of the three-time entropy bound"
+    },
+    "zh": {
+      "contribution": "独立 Lean 验证平方根和对数的单调性及连续性。",
+      "credit": "保留源论文及其所引用先前工作的归属。",
+      "motivation": "对固定测量协议的概率与熵结论进行严格核验。",
+      "statement": "三时刻认证熵下界 F(v)=3−2 log₂(1+√(1−4v)) 连续延拓至零至四分之一闭区间，在该区间严格递增，零处为一比特，四分之一处为三比特。",
+      "title": "三时刻熵下界的单调性与端点"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-025125-A8BD-ThreeTimeEntropyBoundStrictMono",
+  "review_scope": {
+    "boundary_cases": "Both endpoints, including the limit at zero that is outside the positive-violation theorem.",
+    "correspondence": {
+      "conclusion": "The three-time certified entropy bound F(v)=3−2 log₂(1+√(1−4v)) extends continuously to the closed interval from zero to one quarter, is strictly increasing there, equals one at zero and equals three at one quarter.",
+      "correspondence": "The defined function is exactly the displayed F(v), changing only the representation of the base-two logarithm into the ratio of natural logarithms.",
+      "definitions": "The variable v ranges over the closed interval zero to one quarter. The function uses real square root and base-two logarithm.",
+      "hypotheses": "The variable v ranges over the closed interval zero to one quarter. The function uses real square root and base-two logarithm.",
+      "reviewer": "site-review-X3lOO5ouKRMuDZlby5J6R7K0NS7T5yeDG-WTOnHVasw",
+      "scope": "Page 7, Section IV.B, Figure 1 and the paragraph after Theorem IV.1",
+      "source_statement": "The three-time certified entropy bound F(v)=3−2 log₂(1+√(1−4v)) extends continuously to the closed interval from zero to one quarter, is strictly increasing there, equals one at zero and equals three at one quarter."
+    },
+    "dependencies": "Finite probability sums, the real logarithm and square root, and for the qubit targets real Bloch rotations.",
+    "domains": "The variable v ranges over the closed interval zero to one quarter. The function uses real square root and base-two logarithm.",
+    "nonvacuity": "The function at one quarter reaches three and at zero extends to one, as the source states.",
+    "preparer": "site-publication-aea283f9127cce93934493fd969a48de7c82762f",
+    "reviewer": "site-review-X3lOO5ouKRMuDZlby5J6R7K0NS7T5yeDG-WTOnHVasw",
+    "source_sha256": "30f88b4ca135ac1e558542fc601cb7dbc2360e79d0ac28c03e712b6dafce725a",
+    "target_digest": "192ed238c6cc5a3d36d2cd98279351cbf820d7f91516e593df4044aca0119f8d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesco Carli",
+      "Dario Melegari",
+      "Paolo Solinas"
+    ],
+    "locator": "Page 7, Section IV.B, Figure 1 and the paragraph after Theorem IV.1",
+    "path": "README.md",
+    "prior_credit": "Carli, Melegari and Solinas state the monotonicity and endpoints after their sharp theorem. The independent scalar proof verifies the continuous closed extension and strictness.",
+    "revision": "aea283f9127cce93934493fd969a48de7c82762f",
+    "sha256": "30f88b4ca135ac1e558542fc601cb7dbc2360e79d0ac28c03e712b6dafce725a"
+  },
+  "source_digest": "30f88b4ca135ac1e558542fc601cb7dbc2360e79d0ac28c03e712b6dafce725a",
+  "sources": {
+    "README.md": {
+      "sha256": "30f88b4ca135ac1e558542fc601cb7dbc2360e79d0ac28c03e712b6dafce725a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def nsitEntropyBound (v : ℝ) : ℝ :=\n  3 - 2 * Real.log (1 + Real.sqrt (1 - 4*v)) / Real.log 2\n\ndef wishpool_target_prop : Prop :=\n  StrictMonoOn nsitEntropyBound (Set.Icc (0:ℝ) (1/4)) ∧\n  ContinuousOn nsitEntropyBound (Set.Icc (0:ℝ) (1/4)) ∧\n  nsitEntropyBound 0 = 1 ∧ nsitEntropyBound (1/4) = 3\n",
+    "state": "preparing",
+    "target_digest": "192ed238c6cc5a3d36d2cd98279351cbf820d7f91516e593df4044aca0119f8d"
+  },
+  "target_id": "proposition"
+}
